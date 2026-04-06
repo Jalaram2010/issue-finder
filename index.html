@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Problem Reporter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Local Problem Reporter</h1>
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </header>
+
+    <main>
+        <section id="report-form">
+            <h2>Report a Local Issue</h2>
+            <form id="issue-form">
+                <div class="form-group">
+                    <label for="title">Issue Title</label>
+                    <input type="text" id="title" required placeholder="e.g., Pothole on Main Road">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" required placeholder="Short details about the issue"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Roads">Roads</option>
+                        <option value="Garbage">Garbage</option>
+                        <option value="Water">Water</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="image">Upload Image</label>
+                    <input type="file" id="image" accept="image/*">
+                    <div id="image-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <button type="button" id="get-location">Get Current Location</button>
+                    <div class="location-inputs">
+                        <input type="number" id="lat" step="any" placeholder="Latitude">
+                        <input type="number" id="lng" step="any" placeholder="Longitude">
+                    </div>
+                    <input type="text" id="area-name" placeholder="Or enter area name">
+                </div>
+                <button type="submit">Report Issue</button>
+            </form>
+        </section>
+
+        <section id="map-section">
+            <h2>Issues on Map</h2>
+            <div id="map-container">
+                <iframe id="map" src="https://www.openstreetmap.org/export/embed.html?bbox=-180,-90,180,90&layer=mapnik" width="100%" height="400" frameborder="0"></iframe>
+                <div id="markers"></div>
+            </div>
+        </section>
+
+        <section id="dashboard">
+            <h2>Reported Issues</h2>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Search issues...">
+                <select id="filter-category">
+                    <option value="">All Categories</option>
+                    <option value="Roads">Roads</option>
+                    <option value="Garbage">Garbage</option>
+                    <option value="Water">Water</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Other">Other</option>
+                </select>
+                <select id="filter-status">
+                    <option value="">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+            <div id="issue-list"></div>
+        </section>
+    </main>
+
+    <div id="notification" class="hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
